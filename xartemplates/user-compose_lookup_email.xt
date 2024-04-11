@@ -146,7 +146,7 @@
 			</div>
 
  			<div class="xar-row">
-				Send a copy to #xarUser::getVar('email')# <xar:data-input type="checkbox" name="copy_emails" value="$copy_emails"/>
+				Send a copy to #xarUser::getVar('email')#&#160;<xar:data-input type="checkbox" name="copy_emails" value="$copy_emails"/>
             </div>
             
             <div class="xar-row" style="clear: both">
