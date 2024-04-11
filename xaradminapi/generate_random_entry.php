@@ -25,7 +25,7 @@ function reminders_adminapi_generate_random_entry($args)
     }
     
     // Get the number entries for this user in the lookup table
-    $tables =& xarDB::getTables();
+    $tables = xarDB::getTables();
     sys::import('xaraya.structures.query');
     $q = new Query('SELECT', $tables['reminders_lookups']);
     $q->addfield('max(id) AS highest');
