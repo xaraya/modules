@@ -67,7 +67,7 @@ function release_adminapi_updatenote($args)
             WHERE xar_rnid = ?";
     $bindvars=array($rid,$version,$price,$supported,$demo,$dllink,$demolink,$priceterms,$supportlink,
                     $changelog,$notes,$enotes,$time,$certified,$approved,$rstate,$usefeed,(int)$exttype,$rnid);
-    $result =& $dbconn->Execute($query,$bindvars);
+    $result = $dbconn->Execute($query,$bindvars);
     if (!$result) return;
 
     // Let the calling process know that we have finished successfully

@@ -42,7 +42,7 @@ function release_userapi_getallrssextnotes($args)
             WHERE xar_approved = 2 and xar_usefeed = 1
             ORDER by xar_time DESC";
 
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result) return;
 
     // Put users into result array

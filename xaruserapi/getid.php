@@ -51,7 +51,7 @@ function release_userapi_getid($args)
             $bindvars = array((int)$rid);
    }
 
-    $result =& $dbconn->Execute($query,$bindvars);
+    $result = $dbconn->Execute($query,$bindvars);
     if (!$result) return;
 
     list($eid,$rid, $uid, $regname, $displname, $desc, $class, $certified, $approved,

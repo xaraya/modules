@@ -54,7 +54,7 @@ function release_userapi_allocateid($args)
               WHERE xar_regname = ?
               AND xar_exttype = ?";
 
-              $result =& $dbconn->Execute($query,array($regname,$exttype));
+              $result = $dbconn->Execute($query,array($regname,$exttype));
     if (!$result) return;
 
     if ($result->RecordCount() > 0) {
@@ -79,7 +79,7 @@ function release_userapi_allocateid($args)
 
                 $query2 .= " ORDER BY xar_rid";
             
-            $result =& $dbconn->Execute($query2,$bindvars);
+            $result = $dbconn->Execute($query2,$bindvars);
             if (!$result) return;
                for (; !$result->EOF; $result->MoveNext()) {
                    list($rid) = $result->fields;

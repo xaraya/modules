@@ -47,7 +47,7 @@ function release_userapi_createid($args)
     // Get all EIDs
     $query = "SELECT xar_eid FROM $releasetable ORDER BY xar_eid";
 
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result) return;
     for (; !$result->EOF; $result->MoveNext()) {
         list($eid) = $result->fields;
@@ -96,7 +96,7 @@ function release_userapi_createid($args)
 
     $bindvars = array($nexteid,(int)$rid,(int)$uid,$regname,$displname,$desc,$class,$certified,$approved,$rstate,
                       (int)$regtime,(int)$modified,$members,$scmlink,(int)$openproj,(int)$exttype);
-    $result =& $dbconn->Execute($query,$bindvars);
+    $result = $dbconn->Execute($query,$bindvars);
     if (!$result) return;
 
     // Let any hooks know that we have created a new user.

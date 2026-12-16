@@ -106,7 +106,7 @@ function release_user_search($args)
         $query = "SELECT xar_uid
                   FROM $rolestable
                   WHERE xar_uname = ? or xar_name = ?";
-        $result =& $dbconn->Execute($query,array($search['author'],$search['author']));
+        $result = $dbconn->Execute($query,array($search['author'],$search['author']));
         if (!$result) return;
         // if we found the uid add it to the search list,
         // otherwise we won't bother searching for it

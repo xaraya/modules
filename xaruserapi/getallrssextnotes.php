@@ -44,9 +44,9 @@ function release_userapi_getallrssextnotes($args)
             ORDER by xar_time DESC";
 
     if (isset($releaseno) && is_numeric($releaseno)) { //unlimited if not set??
-       $result =& $dbconn->SelectLimit($query, $releaseno, 0);
+       $result = $dbconn->SelectLimit($query, $releaseno, 0);
     } else {
-       $result =& $dbconn->Execute($query);
+       $result = $dbconn->Execute($query);
     }
     if (!$result) return;
 

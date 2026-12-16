@@ -68,7 +68,7 @@ function release_userapi_createnote($args)
 
     $bindvars = array($nextId,(int)$eid,(int)$rid,$version,$price,$priceterms,$demo,$demolink,$dllink,$supported,
                       $supportlink,$changelog,$notes,$time,$certified,$approved,$rstate,(int)$usefeed,(int)$exttype);
-    $result =&$dbconn->Execute($query,$bindvars);
+    $result = $dbconn->Execute($query,$bindvars);
     if (!$result) return;
 
     // Get the ID of the item that we inserted

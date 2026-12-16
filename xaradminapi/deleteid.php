@@ -44,7 +44,7 @@ function release_adminapi_deleteid($args)
     // Delete the item
     $query = "DELETE FROM $releasetable
             WHERE xar_eid = ?";
-    $result =& $dbconn->Execute($query,array($eid));
+    $result = $dbconn->Execute($query,array($eid));
     if (!$result) return;
 
     // Let any hooks know that we have deleted a link

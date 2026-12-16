@@ -32,7 +32,7 @@ function release_userapi_getdoc($args)
                      xar_approved
             FROM $releasetable
             WHERE xar_rdid = ?";
-    $result =& $dbconn->Execute($query,array($rdid));
+    $result = $dbconn->Execute($query,array($rdid));
     if (!$result) return;
 
     list($rdid, $eid,$rid, $title, $docs, $exttype, $time, $approved) = $result->fields;

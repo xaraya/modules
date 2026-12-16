@@ -83,7 +83,7 @@ function release_userapi_countitems($args)
 
     $query .= " ORDER BY xar_eid";
 
-    $result =& $dbconn->Execute($query, $bindvars);
+    $result = $dbconn->Execute($query, $bindvars);
     if (!$result) return;
 
     // Check for an error with the database code, adodb has already raised

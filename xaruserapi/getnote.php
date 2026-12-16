@@ -49,7 +49,7 @@ function release_userapi_getnote($args)
                      xar_exttype
             FROM $releasetable
             WHERE xar_rnid = ?";
-    $result =& $dbconn->Execute($query,array($rnid));
+    $result = $dbconn->Execute($query,array($rnid));
     if (!$result) return;
 
     list($rnid, $eid,$rid, $version, $price, $priceterms, $demo, $demolink, $dllink, $supported, $supportlink,

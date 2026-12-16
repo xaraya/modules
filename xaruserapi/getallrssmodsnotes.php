@@ -36,7 +36,7 @@ function release_userapi_getallrssmodsnotes($args)
             ORDER by xar_time DESC";
 
     $bindvars = array(2, 1, $exttype);
-    $result =& $dbconn->Execute($query, $bindvars);
+    $result = $dbconn->Execute($query, $bindvars);
     if (!$result) return;
 
     // Put users into result array

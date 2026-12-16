@@ -83,7 +83,7 @@ function release_userapi_search($args)
     }
     $sql .= ")  ORDER BY xar_rid ASC";
 
-    $result =& $dbconn->Execute($sql, $bindvars);
+    $result = $dbconn->Execute($sql, $bindvars);
     if (!$result) return;
     // no results to return .. then return them :p
     if ($result->EOF) {

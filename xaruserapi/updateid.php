@@ -75,7 +75,7 @@ function release_userapi_updateid($args)
             WHERE xar_eid     = ?";
     $bindvars = array((int)$uid,$regname,$displname,$class,$desc,$certified,$approved,$rstate,
                       $regtime, $modified, $members, $scmlink, $openproj, (int)$exttype,(int)$eid);
-    $result =& $dbconn->Execute($query,$bindvars);
+    $result = $dbconn->Execute($query,$bindvars);
     if (!$result) return;
 
     if (empty($cids)) {
