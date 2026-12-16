@@ -181,7 +181,7 @@ function pruneFiles( $FilesInDir, $image_import_dir )
                             xar_ulapp
                     FROM $uploadstable
                     WHERE xar_ulfile = '$filename' OR xar_ulhash = '$filename' OR xar_ulhash = '$image_import_dir$filename';";
-            $result =& $dbconn->Execute($query);
+            $result = $dbconn->Execute($query);
             if (!$result) return;
 
             // Check for no rows found, and if so, add file to pruned list

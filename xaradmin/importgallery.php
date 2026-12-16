@@ -376,7 +376,7 @@ function pruneFiles( $FilesInDir, $image_import_dir, $album )
 //            print_r($sql);
 //            $outputStuff .= "</pre></hr>";
 
-            $result =& $dbconn->Execute($query);
+            $result = $dbconn->Execute($query);
             if (!$result) return;
 
             // Check for no rows found, and if so, add file to pruned list
