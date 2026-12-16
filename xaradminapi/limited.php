@@ -59,7 +59,7 @@ function keywords_adminapi_limited($args)
               ?,
               ?,
               ?)";
-    $result =& $dbconn->Execute($query,array($nextId, $keyres, $moduleid, $itemtype));
+    $result = $dbconn->Execute($query,array($nextId, $keyres, $moduleid, $itemtype));
     if (!$result) return;
     }
     return;

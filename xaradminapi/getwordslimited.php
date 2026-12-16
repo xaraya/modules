@@ -46,7 +46,7 @@ function keywords_adminapi_getwordslimited($args)
           $bindvars[] = $itemtype;
     }
     $query .= " ORDER BY keyword ASC";
-    $result =& $dbconn->Execute($query,$bindvars);
+    $result = $dbconn->Execute($query,$bindvars);
 
     if (!$result) return;
     $keywords = array();

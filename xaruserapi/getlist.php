@@ -63,7 +63,7 @@ function keywords_userapi_getlist($args)
                   FROM $keywordstable $where
                   GROUP BY keyword
                   ORDER BY keyword ASC";
-        $result =& $dbconn->Execute($query);
+        $result = $dbconn->Execute($query);
         if (!$result) return;
 
         $items = array();
@@ -84,7 +84,7 @@ function keywords_userapi_getlist($args)
     $query = "SELECT DISTINCT keyword
               FROM $keywordstable  $where
               ORDER BY keyword ASC";
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result) return;
 
     $items = array();

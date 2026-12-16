@@ -52,7 +52,7 @@ function keywords_userapi_getmultiplewords($args)
             $query .= " AND itemtype = $itemtype";
         }
         $bindvars = array($modid, $item);
-        $result =& $dbconn->Execute($query,$bindvars);
+        $result = $dbconn->Execute($query,$bindvars);
         if (!$result) return;
 
         for (; !$result->EOF; $result->MoveNext()) {

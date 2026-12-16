@@ -57,7 +57,7 @@ function keywords_userapi_getwordslimited($args)
     }
 
 
-    $result =& $dbconn->Execute($query,$bindvars);
+    $result = $dbconn->Execute($query,$bindvars);
     if (!$result) return;
     if ($result->EOF) {
         $result->Close();

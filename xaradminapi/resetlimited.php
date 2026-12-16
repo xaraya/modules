@@ -22,7 +22,7 @@ function keywords_adminapi_resetlimited($args)
     $xartable =& xarDB::getTables();
     $keywordstable = $xartable['keywords_restr'];
     $query = "DELETE FROM $keywordstable";
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result) return;
     return true;
 }

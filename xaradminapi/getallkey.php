@@ -40,7 +40,7 @@ function keywords_adminapi_getallkey($args)
               WHERE module_id = ?
               OR module_id = '0'
               ORDER BY keyword ASC";
-    $result =& $dbconn->Execute($query,array($moduleid));
+    $result = $dbconn->Execute($query,array($moduleid));
     if (!$result) return;
 
     $keywords = array();
