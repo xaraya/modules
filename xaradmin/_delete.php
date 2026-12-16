@@ -115,7 +115,7 @@ function comments_admin_delete( )
                     $sql = "DELETE
                               FROM  $xartable[comments]";
 
-                    $result =& $dbconn->Execute($sql);
+                    $result = $dbconn->Execute($sql);
 
                     break;
                 default:

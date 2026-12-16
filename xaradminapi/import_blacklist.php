@@ -44,7 +44,7 @@ function comments_adminapi_import_blacklist( $args )
     // Kinda hackish here.  No empty table command that I can find.
 
     $query = xarTableDDL::dropTable($xartable['blacklist']);
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
 
     if(!$result)
         return;
@@ -59,7 +59,7 @@ function comments_adminapi_import_blacklist( $args )
 
     $query = xarTableDDL::createTable($xartable['blacklist'], $fields);
     $file = file('var/cache/rss/'.md5($feedfile).'.txt');
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result)
         return;
     for ($i=0; $i<count($file); $i++) {
@@ -92,7 +92,7 @@ function comments_adminapi_import_blacklist( $args )
                                           domain)
                       VALUES (?,?)";
             $bindvars = array($nextId, $domain);
-            $result =& $dbconn->Execute($query,$bindvars);
+            $result = $dbconn->Execute($query,$bindvars);
             if (!$result) return;
         }
     }

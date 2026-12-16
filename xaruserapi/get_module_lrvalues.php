@@ -45,7 +45,7 @@ function comments_userapi_get_module_lrvalues( $args )
                AND  itemtype=$itemtype
           GROUP BY  objectid";
 
-    $result =& $dbconn->Execute($sql);
+    $result = $dbconn->Execute($sql);
 
     if(!$result)
         return;

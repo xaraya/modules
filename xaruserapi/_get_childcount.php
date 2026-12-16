@@ -46,7 +46,7 @@ function comments_userapi_get_childcount($id)
              WHERE  status="._COM_STATUS_ON."
                AND  (left_id >= $nodelr[left_id] AND right_id <= $nodelr[right_id]";
 
-    $result =& $dbconn->Execute($sql);
+    $result = $dbconn->Execute($sql);
     if (!$result)
         return;
 

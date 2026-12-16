@@ -38,7 +38,7 @@ function comments_userapi_deactivate( $args )
             WHERE id=?";
     $bindvars = array((int) $id);
 
-    $result =& $dbconn->Execute($sql,$bindvars);
+    $result = $dbconn->Execute($sql,$bindvars);
 
     if (!$result)
         return;

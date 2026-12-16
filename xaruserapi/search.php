@@ -79,7 +79,7 @@ function comments_userapi_search($args)
 
     $sql .= ") ORDER BY left_id";
 
-    $result =& $dbconn->Execute($sql, $bindvars);
+    $result = $dbconn->Execute($sql, $bindvars);
     if (!$result) return;
 
     // if we have nothing to return

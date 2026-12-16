@@ -71,7 +71,7 @@ function comments_userapi_get_countlist($args)
 
     $sql .= " GROUP BY  objectid";
 
-    $result =& $dbconn->Execute($sql);
+    $result = $dbconn->Execute($sql);
     if (!$result)
         return;
 

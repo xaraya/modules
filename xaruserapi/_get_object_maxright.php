@@ -59,7 +59,7 @@ function comments_userapi_get_object_maxright( $args )
                AND  itemtype = $itemtype
                AND  modid = $modid";
 
-    $result =& $dbconn->Execute($sql);
+    $result = $dbconn->Execute($sql);
 
     if (!$result)
         return;

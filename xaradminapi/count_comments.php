@@ -92,7 +92,7 @@ function comments_adminapi_count_comments( $args )
                 FROM $xartable[comments]
                WHERE $where_type
                  AND $where_status";
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result)
         return;
 

@@ -49,7 +49,7 @@ function comments_adminapi_delete_branch( $args )
                AND  itemtype = $itemtype
                AND  objectid = '$objectid'";
 
-    $result =& $dbconn->Execute($sql);
+    $result = $dbconn->Execute($sql);
 
     if (!$dbconn->Affected_Rows()) {
         return FALSE;

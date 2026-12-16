@@ -39,7 +39,7 @@ function comments_userapi_activate( $args )
             WHERE id=?";
     $bindvars = array((int) $id);
 
-    $result =& $dbconn->Execute($sql,$bindvars);
+    $result = $dbconn->Execute($sql,$bindvars);
 
     if (!$result)
         return;

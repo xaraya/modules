@@ -88,12 +88,12 @@ function comments_userapi_create_gap( $args )
             // note: we don't do explicit row locking here, because it takes longer
             //       and we end up with more deadlocks (ask the Postgres people why ?)
             // start by increasing the right side
-            $result =& $dbconn->Execute($sql_right);
+            $result = $dbconn->Execute($sql_right);
             if ($result) {
                 // this should at least affect the parent
                 $affected = $dbconn->Affected_Rows();
                 // then increase the left side if necessary
-                $result =& $dbconn->Execute($sql_left);
+                $result = $dbconn->Execute($sql_left);
             }
             // if the transaction succeeded
             if ($dbconn->CompleteTrans()) {
@@ -105,12 +105,12 @@ function comments_userapi_create_gap( $args )
         return;
     } else {
         // start by increasing the right side
-        $result =& $dbconn->Execute($sql_right);
+        $result = $dbconn->Execute($sql_right);
         if ($result) {
             // this should at least affect the parent
             $affected = $dbconn->Affected_Rows();
             // then increase the left side if necessary
-            $result =& $dbconn->Execute($sql_left);
+            $result = $dbconn->Execute($sql_left);
         }
         if (!$result) {
             return;

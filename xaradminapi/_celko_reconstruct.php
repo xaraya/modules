@@ -38,7 +38,7 @@ function comments_adminapi_celko_reconstruct()
               FROM  $xartable[comments]
           ORDER BY  parent_id DESC";
 
-    $result =& $dbconn->Execute($sql);
+    $result = $dbconn->Execute($sql);
     if (!$result) return;
 
     // if we have nothing to return

@@ -48,7 +48,7 @@ function comments_adminapi_delete_object_nodes( $args )
                AND  itemtype = $itemtype
                AND  objectid = '$objectid'";
 
-    $result =& $dbconn->Execute($sql);
+    $result = $dbconn->Execute($sql);
 
     if (!isset($result)) {
         return;

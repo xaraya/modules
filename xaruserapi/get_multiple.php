@@ -162,13 +162,13 @@ function comments_userapi_get_multiple($args)
         if (!empty($expire)){
             $result =& $dbconn->CacheSelectLimit($expire, $sql, $numitems, $startnum-1,$bindvars);
         } else {
-            $result =& $dbconn->SelectLimit($sql, $numitems, $startnum-1,$bindvars);
+            $result = $dbconn->SelectLimit($sql, $numitems, $startnum-1,$bindvars);
         }
     } else {
         if (!empty($expire)){
             $result =& $dbconn->CacheExecute($expire,$sql,$bindvars);
         } else {
-            $result =& $dbconn->Execute($sql,$bindvars);
+            $result = $dbconn->Execute($sql,$bindvars);
         }
     }*/
    /* if (!$result) return;

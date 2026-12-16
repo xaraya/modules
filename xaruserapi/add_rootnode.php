@@ -90,7 +90,7 @@ function comments_userapi_add_rootnode( $args )
                        $cdate
                        );
 
-    $result =& $dbconn->Execute($sql,$bindvars);
+    $result = $dbconn->Execute($sql,$bindvars);
 
     if(!$result)
         return;

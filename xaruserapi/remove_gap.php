@@ -75,8 +75,8 @@ function comments_userapi_remove_gap( $args )
         $sql_right  .= " AND objectid = '$objectid'";
     }
 
-    $result1 =& $dbconn->Execute($sql_left);
-    $result2 =& $dbconn->Execute($sql_right);
+    $result1 = $dbconn->Execute($sql_left);
+    $result2 = $dbconn->Execute($sql_right);
 
     if(!$result1 || !$result2) {
         return;

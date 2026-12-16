@@ -64,7 +64,7 @@ function comments_userapi_get_node_root( $args )
     // objectid is still a string for now
     $bindvars = array((int) $modid, (int) $itemtype, (string) $objectid, (int) _COM_STATUS_ROOT_NODE);
 
-    $result =& $dbconn->Execute($sql,$bindvars);
+    $result = $dbconn->Execute($sql,$bindvars);
 
     if(!$result)
         return;

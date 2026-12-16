@@ -75,7 +75,7 @@ function comments_userapi_get_one( $args )
              WHERE  id=$id
                AND  status="._COM_STATUS_ON;
 
-    $result =& $dbconn->Execute($sql);
+    $result = $dbconn->Execute($sql);
     if(!$result) return;
 
     // if we have nothing to return

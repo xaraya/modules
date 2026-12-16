@@ -41,7 +41,7 @@ function comments_userapi_get_object_list( $args )
         $sql .= " AND itemtype=$itemtype";
     }
 
-    $result =& $dbconn->Execute($sql);
+    $result = $dbconn->Execute($sql);
     if (!$result) return;
 
     // if it's an empty set, return array()

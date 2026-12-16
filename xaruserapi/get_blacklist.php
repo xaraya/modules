@@ -52,7 +52,7 @@ function comments_userapi_get_blacklist($args)
     $query = "SELECT id,
                      domain
               FROM $btable";
-    $result =& $dbconn->SelectLimit($query, $numitems, $startnum-1);
+    $result = $dbconn->SelectLimit($query, $numitems, $startnum-1);
     if (!$result) return;
     // Put items into result array.
     for (; !$result->EOF; $result->MoveNext()) {

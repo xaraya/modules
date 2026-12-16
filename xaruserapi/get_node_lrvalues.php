@@ -38,7 +38,7 @@ function comments_userapi_get_node_lrvalues( $args )
               FROM  $xartable[comments]
              WHERE  id=$id";
 
-    $result =& $dbconn->Execute($sql);
+    $result = $dbconn->Execute($sql);
 
     if(!$result)
         return;

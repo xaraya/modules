@@ -60,7 +60,7 @@ function comments_userapi_get_count($args)
         $bindvars[] = (int) $itemtype;
     }
 
-    $result =& $dbconn->Execute($sql,$bindvars);
+    $result = $dbconn->Execute($sql,$bindvars);
     if (!$result)
         return;
 
