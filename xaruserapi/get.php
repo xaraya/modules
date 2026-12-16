@@ -54,7 +54,7 @@ function ratings_userapi_get($args)
               AND itemid = ?
               AND itemtype = ?";
     $bindvars = array($modid, $itemid, $itemtype);
-    $result =& $dbconn->Execute($query, $bindvars);
+    $result = $dbconn->Execute($query, $bindvars);
     if (!$result) return;
     $rating = $result->fields[0];
     $result->close();

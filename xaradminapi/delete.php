@@ -63,7 +63,7 @@ function ratings_adminapi_delete($args)
             }
         }
 
-        $result =& $dbconn->Execute($query, $bindvars);
+        $result = $dbconn->Execute($query, $bindvars);
         if (!$result) return;
 
 // TODO: delete user votes with xarModVars::delete('ratings',"$modname:$itemtype:$itemid");

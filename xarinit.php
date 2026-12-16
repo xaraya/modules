@@ -260,7 +260,7 @@ function ratings_upgrade($oldversion)
             $xartable =& xarDB::getTables();
             $query= "ALTER TABLE " . $xartable['ratings'] . "
                            MODIFY COLUMN rating double(8,5) NOT NULL default '0.00000'";
-            $result =& $dbconn->Execute($query);
+            $result = $dbconn->Execute($query);
             if (!$result) return;
     }
     return true;

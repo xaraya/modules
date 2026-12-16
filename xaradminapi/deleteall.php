@@ -48,7 +48,7 @@ function ratings_adminapi_deleteall($args)
 
     $query = "DELETE FROM $ratingstable
             WHERE module_id = ?";
-    $result =& $dbconn->Execute($query, array($modid));
+    $result = $dbconn->Execute($query, array($modid));
     if (!$result) return;
 
     // hmmm, I think we'll skip calling more hooks here... :-)

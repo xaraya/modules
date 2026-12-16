@@ -77,7 +77,7 @@ function ratings_userapi_getitems($args)
         $query .= " ORDER BY itemid ASC";
     }
 
-    $result =& $dbconn->Execute($query, $bindvars);
+    $result = $dbconn->Execute($query, $bindvars);
     if (!$result) return;
 
     $getitems = array();

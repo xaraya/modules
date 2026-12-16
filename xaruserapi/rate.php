@@ -97,7 +97,7 @@ function ratings_userapi_rate($args)
               AND itemid = ?
               AND itemtype = ?";
     $bindvars = array($modid, $itemid, $itemtype);
-    $result =& $dbconn->Execute($query, $bindvars);
+    $result = $dbconn->Execute($query, $bindvars);
     if (!$result) return;
 
     if (!$result->EOF) {
@@ -115,7 +115,7 @@ function ratings_userapi_rate($args)
                     numratings = ?
                 WHERE id = ?";
         $bindvars = array($newrating, $newnumratings, $id);
-        $result =& $dbconn->Execute($query, $bindvars);
+        $result = $dbconn->Execute($query, $bindvars);
         if (!$result) return;
 
     } else {
@@ -137,7 +137,7 @@ function ratings_userapi_rate($args)
                         ?,
                         ?)";
         $bindvars = array($id, $modid, $itemid, $itemtype, $rating, 1);
-        $result =& $dbconn->Execute($query, $bindvars);
+        $result = $dbconn->Execute($query, $bindvars);
         if (!$result) return;
 
         $newrating = $rating;
