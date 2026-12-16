@@ -65,7 +65,7 @@ function html_adminapi_edittype($args)
     $query = "UPDATE $htmltypestable
               SET type = ?
               WHERE id = ?";
-    $result =& $dbconn->Execute($query,array($tagtype, $id));
+    $result = $dbconn->Execute($query,array($tagtype, $id));
     if (!$result) return;
     // Let any hooks know that we have deleted a html
     xarModHooks::call('item', 'edittype', $id, '');

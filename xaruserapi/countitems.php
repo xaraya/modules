@@ -32,7 +32,7 @@ function html_userapi_countitems()
     // Count number of items in table
     $query = "SELECT COUNT(1)
               FROM $htmltable";
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result) return;
     // Get number of items
     list($numitems) = $result->fields;

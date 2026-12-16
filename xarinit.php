@@ -55,7 +55,7 @@ function html_init()
 
     // Create table
     $query = xarTableDDL::createTable($htmltable, $fields);
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result) return;
 
     // Create index on tag
@@ -65,7 +65,7 @@ function html_init()
 
     // Create index
     $query = xarTableDDL::createIndex($htmltable, $index);
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result) return;
 
     // Create htmltypes table
@@ -86,7 +86,7 @@ function html_init()
 
     // Create table
     $query = xarTableDDL::createTable($htmltypestable, $fields);
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result) return;
 
     // Create index on type
@@ -95,7 +95,7 @@ function html_init()
                    'unique'    => TRUE);
 
     $query = xarTableDDL::createIndex($htmltypestable, $index);
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result) return;
 
     // Insert HTML types into xar_htmltypes table
@@ -110,7 +110,7 @@ function html_init()
                 type)
               VALUES (?, ?)";
 
-    $result =& $dbconn->Execute($query, array($nextid, (string) $defaulttype));
+    $result = $dbconn->Execute($query, array($nextid, (string) $defaulttype));
 
     // Check for error
     if (!$result) return;
@@ -228,7 +228,7 @@ function html_init()
                           (string) $htmltag,
                           (int) $allowed);
 
-        $result =& $dbconn->Execute($query, $bindvars);
+        $result = $dbconn->Execute($query, $bindvars);
 
         // Check for errors
         if (!$result) return;
@@ -309,15 +309,15 @@ function html_upgrade($oldversion)
             // Align the allowed values in xar_html to allowed
             // values in Site.Core.AlloweableHTML
             $query = "UPDATE $htmltable SET allowed=0 WHERE allowed=1";
-            $result =& $dbconn->Execute($query);
+            $result = $dbconn->Execute($query);
             if (!$result) return;
 
             $query = "UPDATE $htmltable SET allowed=1 WHERE allowed=2";
-            $result =& $dbconn->Execute($query);
+            $result = $dbconn->Execute($query);
             if (!$result) return;
 
             $query = "UPDATE $htmltable SET allowed=2 WHERE allowed=3";
-            $result =& $dbconn->Execute($query);
+            $result = $dbconn->Execute($query);
             if (!$result) return;
 
             // fall through to the next upgrade
@@ -340,7 +340,7 @@ function html_upgrade($oldversion)
 
             // Create table
             $query = xarTableDDL::createTable($htmltypestable, $fields);
-            $result =& $dbconn->Execute($query);
+            $result = $dbconn->Execute($query);
             if (!$result) return;
 
             // Create index on type
@@ -349,7 +349,7 @@ function html_upgrade($oldversion)
                            'unique'    => TRUE);
 
             $query = xarTableDDL::createIndex($htmltypestable, $index);
-            $result =& $dbconn->Execute($query);
+            $result = $dbconn->Execute($query);
 
             // Insert HTML types into xar_htmltypes table
             $defaulttype = 'html';
@@ -363,7 +363,7 @@ function html_upgrade($oldversion)
                          type)
                      VALUES (?, ?)";
 
-            $result =& $dbconn->Execute($query, array( $nextid, (string) $defaulttype));
+            $result = $dbconn->Execute($query, array( $nextid, (string) $defaulttype));
 
             // Check for error
             if (!$result) return;
@@ -392,7 +392,7 @@ function html_upgrade($oldversion)
             $query = "UPDATE $htmltable
                       SET tid = " . $htmltypeid;
 
-            $result =& $dbconn->Execute($query);
+            $result = $dbconn->Execute($query);
             if (!$result) return;
 
             // Create new index on xar_html table
@@ -402,7 +402,7 @@ function html_upgrade($oldversion)
 
             // Create index
             $query = xarTableDDL::createIndex($htmltable, $index);
-            $result =& $dbconn->Execute($query);
+            $result = $dbconn->Execute($query);
             if (!$result) return;
 
             // fall through to the next upgrade
@@ -451,7 +451,7 @@ function html_delete()
     if (empty($query)) return; // throw back
 
     // Drop the table and send exception if returns false.
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result) return;
 
     // Generate the SQL to drop the table using the API
@@ -459,7 +459,7 @@ function html_delete()
     if (empty($query)) return; // throw back
 
     // Drop the table and send exception if returns false.
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
     if (!$result) return;
 
     // Set the html back to safe html tags

@@ -51,7 +51,7 @@ function html_adminapi_createtype($args)
     $query = "SELECT id
               FROM $htmltypestable
               WHERE type = ?";
-    $result =& $dbconn->Execute($query,array($tagtype));
+    $result = $dbconn->Execute($query,array($tagtype));
     if (!$result) return false;
 
     if ($result->RecordCount() > 0) {
@@ -69,7 +69,7 @@ function html_adminapi_createtype($args)
                     ?,
                     ?)";
 
-    $result =& $dbconn->Execute($query,array($nextId, $tagtype));
+    $result = $dbconn->Execute($query,array($nextId, $tagtype));
     if (!$result) return;
     // Get the ID of the item that we inserted
     $id = $dbconn->PO_Insert_ID($htmltypestable, 'id');

@@ -51,7 +51,7 @@ function html_userapi_gettag($args)
               WHERE $htmltable.id = ?
               AND $htmltable.tid = $htmltypestable.id";
 
-        $result =& $dbconn->Execute($query,array($id));
+        $result = $dbconn->Execute($query,array($id));
     if (!$result) return;
     list($id,
          $tid,

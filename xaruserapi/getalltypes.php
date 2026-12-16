@@ -46,7 +46,7 @@ function html_userapi_getalltypes($args)
               FROM $htmltypestable
               ORDER BY $htmltypestable.type";
 
-    $result =& $dbconn->Execute($query);
+    $result = $dbconn->Execute($query);
 
     // Check for an error
     if (!$result) return;

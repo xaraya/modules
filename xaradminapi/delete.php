@@ -52,7 +52,7 @@ function html_adminapi_delete($args)
 
     // Delete the tag
     $query = "DELETE FROM $htmltable WHERE id = ?";
-    $result =& $dbconn->Execute($query,array($id));
+    $result = $dbconn->Execute($query,array($id));
     if (!$result) return;
 
     // If this is an html tag, then

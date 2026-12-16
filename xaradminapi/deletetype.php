@@ -55,12 +55,12 @@ function html_adminapi_deletetype($args)
 
     // Delete the tag type
     $query = "DELETE FROM $htmltypestable WHERE id = ?";
-    $result =& $dbconn->Execute($query,array($id));
+    $result = $dbconn->Execute($query,array($id));
     if (!$result) return;
 
     // Also delete the associated tags from the xar_html table
     $query = "DELETE FROM $htmltable WHERE tid = ?";
-    $result =& $dbconn->Execute($query,array($id));
+    $result = $dbconn->Execute($query,array($id));
     if (!$result) return;
 
 

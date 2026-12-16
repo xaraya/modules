@@ -66,7 +66,7 @@ function html_adminapi_edit($args)
     $query = "UPDATE $htmltable
               SET tag = ?
               WHERE id = ?";
-    $result =& $dbconn->Execute($query,array($tag, $id));
+    $result = $dbconn->Execute($query,array($tag, $id));
     if (!$result) return;
 
     // If this is an html tag, then

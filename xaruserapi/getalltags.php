@@ -49,7 +49,7 @@ function html_userapi_getalltags($args)
         $query = "SELECT id
                   FROM $htmltypestable
                   WHERE type = ?";
-        $result =& $dbconn->Execute($query,array($type));
+        $result = $dbconn->Execute($query,array($type));
         if (!$result) return;
 
         // Get type
@@ -73,9 +73,9 @@ function html_userapi_getalltags($args)
     $query .= " ORDER BY $htmltypestable.type, $htmltable.tag";
 
     if (isset($bindvars) && !empty($bindvars)) {
-        $result =& $dbconn->Execute($query, $bindvars);
+        $result = $dbconn->Execute($query, $bindvars);
     } else {
-        $result =& $dbconn->Execute($query);
+        $result = $dbconn->Execute($query);
     }
 
     if (!$result) return;

@@ -51,7 +51,7 @@ function html_adminapi_update($args)
     $query = "UPDATE $htmltable
               SET   allowed = ?
               WHERE id = ?";
-    $result =& $dbconn->Execute($query,array($allowed, $id));
+    $result = $dbconn->Execute($query,array($allowed, $id));
     if (!$result) return;
     // Let any hooks know that we have deleted a html tag
     xarModHooks::call('item', 'update', $id, '');
