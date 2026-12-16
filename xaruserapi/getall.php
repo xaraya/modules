@@ -340,7 +340,7 @@ function publications_userapi_getall($args)
 //echo $query;
     // Run the query - finally :-)
     if (isset($numitems) && is_numeric($numitems)) {
-        $result =& $dbconn->SelectLimit($query, $numitems, $startnum-1);
+        $result = $dbconn->SelectLimit($query, $numitems, $startnum-1);
     } else {
         $result = $dbconn->Execute($query);
     }
